@@ -1,61 +1,53 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Lead Form Handling
+
+    // Header scroll setup
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+
+    // Form Handling
     const leadForm = document.getElementById('lead-form');
     const formFeedback = document.getElementById('form-feedback');
 
     if (leadForm) {
         leadForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            
-            // Collect data (for demonstration)
-            const formData = new FormData(leadForm);
-            const data = Object.fromEntries(formData.entries());
-            console.log('Lead Captured:', data);
-
-            // Show success message
-            formFeedback.textContent = 'Obrigado! Nossa equipe entrará em contato em breve.';
-            formFeedback.style.color = '#25D366';
-            
-            // Reset form
+            formFeedback.textContent = 'Solicitação recebida. Um especialista entrará em contato em breve.';
+            formFeedback.style.color = 'var(--gold)';
             leadForm.reset();
-
-            // Optional: Redirect to WhatsApp after 2 seconds with the message
-            /*
-            setTimeout(() => {
-                const message = `Olá, meu nome é ${data.nome}. Gostaria de solicitar um orçamento para: ${data.descricao}`;
-                const encodedMessage = encodeURIComponent(message);
-                window.location.href = `https://wa.me/5562993067272?text=${encodedMessage}`;
-            }, 2000);
-            */
         });
     }
 
-    // Simple Mobile Menu Toggle (Can be expanded if needed)
-    const menuToggle = document.querySelector('.menu-toggle');
-    const navLinks = document.querySelector('.nav-links');
-
-    if (menuToggle) {
-        menuToggle.addEventListener('click', () => {
-            // This is a placeholder for a more complex mobile menu
-            // For now, let's just alert or log
-            console.log('Mobile menu clicked');
-        });
-    }
-
-    // Intersection Observer for animations on scroll
+    // Scroll Animation Observer (Fade in up)
     const observerOptions = {
-        threshold: 0.1
+        threshold: 0.15,
+        rootMargin: "0px 0px -50px 0px"
     };
 
-    const observer = new IntersectionObserver((entries) => {
+    const animateObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.classList.add('fade-in');
+                entry.target.classList.add('visible');
+                // Optional: stop observing once it's visible so it doesn't animate out
+                animateObserver.unobserve(entry.target);
             }
         });
     }, observerOptions);
 
-    document.querySelectorAll('.service-card, .about-text, .testimonial-card').forEach(el => {
-        observer.observe(el);
+    document.querySelectorAll('.fade-in-up').forEach(el => {
+        animateObserver.observe(el);
     });
+
+    // Mobile menu toggle (placeholder logic)
+    const toggle = document.querySelector('.menu-toggle');
+    if (toggle) {
+        toggle.addEventListener('click', () => {
+            alert('Menu Mobile - Esta funcionalidade exige estrutura DOM extra para a cortina do menu.');
+        });
+    }
 });
